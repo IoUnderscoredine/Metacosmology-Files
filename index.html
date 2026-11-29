@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@500;700&family=Sarabun:wght@400;600&display=swap">
 <link rel="stylesheet" href="style.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 </head>
 <body>
 <header class="site">
@@ -26,13 +27,12 @@
   <div class="rbar">
     <button id="back" aria-label="กลับสู่ทะเบียน">‹ ทะเบียน</button>
     <div class="rt"><b id="rTitle"></b><span id="rCode"></span></div>
-    <button id="zoom" aria-label="ขยาย/ย่อหน้า">ขยาย</button>
   </div>
   <div class="prog"><i id="pb"></i></div>
-  <div id="stage"></div>
+  <div id="stage"><div id="book"></div></div>
   <div class="rnav">
     <button id="prev">ก่อนหน้า</button>
-    <label>หน้า <input id="pnum" type="number" min="1"> / <span id="ptot"></span></label>
+    <label>ไปหน้า <input id="pnum" type="number" min="1"> <span id="plab"></span></label>
     <button id="next">ถัดไป</button>
   </div>
 </section>
