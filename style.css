@@ -34,7 +34,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .rt{flex:1;min-width:0}.rt b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:"Source Serif 4",Georgia,serif}
 .rt span{font-size:13px;color:#a9b9c3}
 .prog{height:3px;background:#2b3f4c}.prog i{display:block;height:100%;width:0;background:var(--brass)}
-#stage{flex:1;min-height:0;position:relative;overflow:hidden;touch-action:pan-y}
+#stage{flex:1;min-height:0;position:relative;overflow:auto;touch-action:pan-y}
+#stage.zoomed{touch-action:auto}
+#sizer{position:relative}
 #book{position:absolute;left:50%;top:50%;perspective:2600px;transition:transform .9s cubic-bezier(.5,0,.2,1)}
 .leaf{position:absolute;top:0;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.5,0,.2,1)}
 .instant,.instant .leaf{transition:none!important}
@@ -55,3 +57,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 
 #plab{font-size:14px;color:#a9b9c3;min-width:110px;text-align:center}
 .rnav label{font-size:14px;color:#a9b9c3}
+.rnav{flex-wrap:wrap}
+.rnav button{min-width:44px}
+#zlab{font-size:14px;color:#a9b9c3;min-width:48px;text-align:center}
+#reader.focus .rbar,#reader.focus .prog{display:none}

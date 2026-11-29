@@ -20,3 +20,7 @@ Upload a new file with the same name over the old one in books/.
 ## Reading mode
 Page 1 (cover) and the last page show alone. All pages between show as two-page spreads. Click or swipe the left/right side to turn pages. On narrow screens (phones) one page shows at a time.
 Use an even number of pages and the same page size for every page. If the page count is odd, the back cover is blank.
+
+## Zoom and full screen
+- Zoom: the - and + buttons (or the - and + keys) switch between 100%, 150%, 200% and 300%. When zoomed, drag or scroll to move around the page. Page turning then uses the buttons or arrow keys.
+- Full screen: the "Full screen" button (or the F key) hides the top bar and fills the screen. Press Esc or the same button to exit.

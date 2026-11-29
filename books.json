@@ -19,16 +19,5 @@
       "file": "books/sample.pdf",
       "cover": ""
     }
-    ,
-    {
-  "id": "deep-anatomy",
-  "title": "Anatomy of the Deep",
-  "code": "XBR-002",
-  "year": "Survey Edition 1",
-  "level": "SECRET",
-  "summary": "Nervous systems of deep-sea creatures.",
-  "file": "books/sample.pdf",
-  "cover": ""
-}
   ]
 }

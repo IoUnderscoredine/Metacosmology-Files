@@ -1,7 +1,8 @@
 const $=s=>document.querySelector(s);
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-let cfg,book,doc,n=0,ratio=1.4,mode='',L=0,s=0,p=0,pw=0,leaves=[],slots=[],cache=[],bk=null,one=null,zt,rt;
+let cfg,book,doc,n=0,ratio=1.4,mode='',L=0,s=0,p=0,pw=0,leaves=[],slots=[],cache=[],bk=null,one=null,zt,rt,zi=0,gen=0;
+const ZS=[1,1.5,2,3];
 
 async function init(){
   try{cfg=await (await fetch('books.json')).json()}
@@ -33,8 +34,8 @@ function buildCatalog(){
 async function route(){
   const b=cfg.books.find(x=>x.id===location.hash.slice(1));
   clearTimeout(zt);
-  if(!b){$('#reader').hidden=true;$('#home').hidden=false;book=null;return}
-  book=b;$('#home').hidden=true;$('#reader').hidden=false;
+  if(!b){$('#reader').hidden=true;$('#home').hidden=false;book=null;setFocus(false);return}
+  book=b;zi=0;gen++;$('#zlab').textContent='100%';$('#home').hidden=true;$('#reader').hidden=false;
   $('#rTitle').textContent=b.title;$('#rCode').textContent=b.code||'';
   $('#stage').innerHTML='<div class="msg">Opening document…</div>';cache=[];
   try{doc=await pdfjsLib.getDocument(b.file).promise}
@@ -49,9 +50,10 @@ function build(idx){
   const st=$('#stage');st.replaceChildren();
   const sw=st.clientWidth,sh=st.clientHeight;
   mode=sw>=760?'two':'one';
+  const z=ZS[zi],sizer=document.createElement('div');sizer.id='sizer';st.appendChild(sizer);
   if(mode==='two'){
     L=Math.ceil(n/2);
-    pw=Math.floor(Math.min((sw-40)/2,(sh-40)/ratio));const ph=Math.floor(pw*ratio);
+    pw=Math.floor(Math.min((sw-40)/2,(sh-40)/ratio)*z);const ph=Math.floor(pw*ratio);fit(sizer,sw,sh,pw*2+40,ph+40);
     bk=document.createElement('div');bk.id='book';
     bk.style.cssText=`width:${pw*2}px;height:${ph}px;margin:${-ph/2}px 0 0 ${-pw}px`;
     leaves=[];slots=[];
@@ -62,14 +64,16 @@ function build(idx){
         if(cache[i]&&cache[i]!==1)f.appendChild(cache[i])});
       bk.appendChild(lf);leaves.push(lf);
     }
-    st.appendChild(bk);
+    sizer.appendChild(bk);
     setS(idx<=0?0:Math.min(L,Math.ceil(idx/2)),true);
   }else{
-    pw=Math.floor(Math.min(sw-24,(sh-24)/ratio));const ph=Math.floor(pw*ratio);
+    pw=Math.floor(Math.min(sw-24,(sh-24)/ratio)*z);const ph=Math.floor(pw*ratio);fit(sizer,sw,sh,pw+24,ph+24);
     one=document.createElement('div');one.id='one';
     one.style.cssText=`width:${pw}px;height:${ph}px;margin:${-ph/2}px 0 0 ${-pw/2}px`;
-    st.appendChild(one);setP(idx);
+    sizer.appendChild(one);setP(idx);
   }
+  st.classList.toggle('zoomed',z>1);
+  st.scrollLeft=(st.scrollWidth-st.clientWidth)/2;st.scrollTop=(st.scrollHeight-st.clientHeight)/2;
 }
 
 function setS(ns,instant){
@@ -102,10 +106,11 @@ function ui(label,frac,idx){
 }
 
 async function paint(i){
-  if(i<0||i>=n||cache[i])return;cache[i]=1;
-  const pg=await doc.getPage(i+1),v0=pg.getViewport({scale:1}),v=pg.getViewport({scale:1000/v0.width});
+  if(i<0||i>=n||cache[i])return;cache[i]=1;const g=gen;
+  const pg=await doc.getPage(i+1),v0=pg.getViewport({scale:1}),v=pg.getViewport({scale:Math.min(2600,Math.max(1000,Math.round(pw*(devicePixelRatio||1))))/v0.width});
   const c=document.createElement('canvas');c.width=v.width;c.height=v.height;
   try{await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise}catch(e){cache[i]=0;return}
+  if(g!==gen)return;
   cache[i]=c;
   if(mode==='two'&&slots[i])slots[i].appendChild(c);
   else if(mode==='one'&&i===p&&one)one.appendChild(c);
@@ -120,12 +125,27 @@ $('#back').onclick=()=>{location.hash=''};
 let x0=null;
 $('#stage').addEventListener('pointerdown',e=>{x0=e.clientX});
 $('#stage').addEventListener('pointerup',e=>{
-  if(x0===null)return;const d=e.clientX-x0;x0=null;
+  if(x0===null)return;const d=e.clientX-x0;x0=null;if(zi>0)return;
   if(Math.abs(d)>45){d<0?next():prev();return}
   const r=$('#stage').getBoundingClientRect();(e.clientX>r.left+r.width/2?next:prev)();
 });
 addEventListener('keydown',e=>{if(!book||e.target.tagName==='INPUT')return;
-  if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')prev();if(e.key==='Escape')$('#back').click()});
+  if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')prev();if(e.key==='Escape')$('#reader').classList.contains('focus')?setFocus(false):$('#back').click();
+  if(e.key==='+'||e.key==='=')setZoom(1);if(e.key==='-')setZoom(-1);
+  if(e.key==='f')setFocus(!$('#reader').classList.contains('focus'))});
 addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{
-  if(book&&doc)build(mode==='two'?(s?Math.min(n-1,2*s-1):0):p)},250)});
+  if(book&&doc)build(curIdx())},250)});
+const curIdx=()=>mode==='two'?(s?Math.min(n-1,2*s-1):0):p;
+function fit(el,sw,sh,w,h){el.style.width=Math.max(sw,w)+'px';el.style.height=Math.max(sh,h)+'px'}
+function setZoom(d){const t=Math.max(0,Math.min(ZS.length-1,zi+d));if(t===zi||!doc||!book)return;
+  zi=t;gen++;cache=[];$('#zlab').textContent=Math.round(ZS[zi]*100)+'%';build(curIdx())}
+function setFocus(on){const r=$('#reader');if(r.classList.contains('focus')===on)return;
+  r.classList.toggle('focus',on);$('#full').textContent=on?'Exit full screen':'Full screen';
+  const rq=r.requestFullscreen||r.webkitRequestFullscreen;
+  if(on&&rq)try{const q=rq.call(r);q&&q.catch&&q.catch(()=>{})}catch(e){}
+  if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+  setTimeout(()=>{if(book&&doc)build(curIdx())},150)}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)setFocus(false)});
+$('#zin').onclick=()=>setZoom(1);$('#zout').onclick=()=>setZoom(-1);
+$('#full').onclick=()=>setFocus(!$('#reader').classList.contains('focus'));
 init();
