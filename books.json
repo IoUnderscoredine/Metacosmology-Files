@@ -19,5 +19,17 @@
       "file": "books/sample.pdf",
       "cover": ""
     }
+  ],
+  "books": [
+    {
+      "id": "alien-cells",
+      "title": "Alien Cells",
+      "code": "XBR-001",
+      "year": "Survey Edition 1",
+      "level": "SECRET",
+      "summary": "Structure and division of cells from the undersea caves.",
+      "file": "books/sample.pdf",
+      "cover": ""
+    }
   ]
 }
