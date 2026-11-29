@@ -18,8 +18,10 @@
       "summary": "โครงสร้างและการแบ่งตัวของเซลล์จากถ้ำใต้น้ำ",
       "file": "books/sample.pdf",
       "cover": ""
-    },
-    {
+    }
+  ],
+  [ 
+  {
       "id": "test",
       "title": "เซลล์test",
       "code": "XBR-00tesr",
@@ -29,5 +31,5 @@
       "file": "books/proposalsamsung(ESP).pdf",
       "cover": ""
     }
-  ]
+]
 }
