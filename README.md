@@ -1,22 +1,22 @@
-# เว็บทะเบียนหนังสือ (สมมติ)
+# Book registry site (fictional)
 
-## เปลี่ยนตราองค์กร
-1. เตรียมรูป (PNG/SVG พื้นโปร่งใสจะสวยสุด) ใส่ในโฟลเดอร์ assets/ เช่น assets/seal.png
-2. เปิด books.json แก้บรรทัด "logo": "assets/seal.png"
+## Change the organization seal
+1. Put your image (PNG or SVG, transparent background works best) in the assets/ folder, e.g. assets/seal.png
+2. In books.json, edit the line "logo": "assets/seal.png"
 
-## เปลี่ยนชื่อองค์กร / ข้อความ
-แก้ส่วน "site" ใน books.json
+## Change names and text
+Edit the "site" section in books.json.
 
-## เพิ่มหนังสือ
-1. วางไฟล์ PDF ในโฟลเดอร์ books/
-2. เพิ่มก้อนใน "books" (อย่าลืมเครื่องหมายจุลภาคระหว่างก้อน):
-   {"id":"ชื่อสั้นอังกฤษ","title":"ชื่อเล่ม","code":"XBR-002","level":"ลับ","summary":"คำอธิบายสั้น","file":"books/ไฟล์.pdf","cover":""}
-   - id ใช้ได้เฉพาะ a-z ตัวเลข และ -
-   - cover ว่างไว้ = ใช้หน้าแรกของ PDF เป็นปก หรือใส่ "assets/cover1.jpg" ถ้ามีรูปปกเอง
+## Add a book
+1. Put the PDF in the books/ folder.
+2. Add an entry to "books" (remember the comma between entries):
+   {"id":"short-name","title":"Book title","code":"XBR-002","level":"SECRET","summary":"One line","file":"books/file.pdf","cover":""}
+   - id may only use a-z, digits and -
+   - leave cover empty to use page 1 of the PDF, or set "assets/cover1.jpg" to use your own image
 
-## แก้ PDF
-วางไฟล์ใหม่ชื่อเดิมทับในโฟลเดอร์ books/
+## Replace a PDF
+Upload a new file with the same name over the old one in books/.
 
-## หน้าคู่และพลิกหน้า
-หน้าแรก (ปก) และหน้าสุดท้ายแสดงหน้าเดียว หน้ากลางแสดงเป็นหน้าคู่ ลากหรือคลิกมุมกระดาษเพื่อพลิก บนมือถือจะแสดงทีละหน้าอัตโนมัติ
-แนะนำให้ทุกหน้าใน PDF ขนาดเท่ากัน
+## Reading mode
+Page 1 (cover) and the last page show alone. All pages between show as two-page spreads. Click or swipe the left/right side to turn pages. On narrow screens (phones) one page shows at a time.
+Use an even number of pages and the same page size for every page. If the page count is odd, the back cover is blank.

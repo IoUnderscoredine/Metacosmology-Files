@@ -1,21 +1,21 @@
 {
   "site": {
-    "name": "สำนักบันทึกชีววิทยานอกโลก",
-    "subtitle": "Bureau of Xenobiological Records",
-    "tag": "เอกสารจำกัดวง",
+    "name": "Bureau of Xenobiological Records",
+    "subtitle": "Division of Field Publications",
+    "tag": "RESTRICTED",
     "logo": "assets/logo.svg",
-    "heading": "ทะเบียนตำราและบันทึกภาคสนาม",
-    "intro": "รวบรวมตำราชีววิทยาและรายงานสำรวจจากดาวเคราะห์ที่ยังไม่มีชื่อ เลือกเล่มเพื่อเปิดอ่าน",
-    "footer": "องค์กรและเนื้อหาทั้งหมดในเว็บนี้เป็นงานสมมติ"
+    "heading": "Registry of Textbooks and Field Records",
+    "intro": "Textbooks and survey reports from planets not yet named. Select a volume to open it.",
+    "footer": "This organization and all content on this site are fictional."
   },
   "books": [
     {
       "id": "alien-cells",
-      "title": "เซลล์ต่างดาว",
+      "title": "Alien Cells",
       "code": "XBR-001",
-      "year": "ฉบับสำรวจ 1",
-      "level": "ลับ",
-      "summary": "โครงสร้างและการแบ่งตัวของเซลล์จากถ้ำใต้น้ำ",
+      "year": "Survey Edition 1",
+      "level": "SECRET",
+      "summary": "Structure and division of cells from the undersea caves.",
       "file": "books/sample.pdf",
       "cover": ""
     }

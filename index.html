@@ -1,19 +1,18 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Archive</title>
 <link rel="icon" href="assets/logo.svg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@500;700&family=Sarabun:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap">
 <link rel="stylesheet" href="style.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 </head>
 <body>
 <header class="site">
   <div class="wrap head">
-    <a href="#" class="brand"><img id="logo" alt="ตราองค์กร"><div><strong id="orgName"></strong><span id="orgSub"></span></div></a>
+    <a href="#" class="brand"><img id="logo" alt="Organization seal"><div><strong id="orgName"></strong><span id="orgSub"></span></div></a>
     <span class="tag" id="orgTag"></span>
   </div>
 </header>
@@ -25,15 +24,16 @@
 
 <section id="reader" hidden>
   <div class="rbar">
-    <button id="back" aria-label="กลับสู่ทะเบียน">‹ ทะเบียน</button>
+    <button id="back" aria-label="Back to registry">&lsaquo; Registry</button>
     <div class="rt"><b id="rTitle"></b><span id="rCode"></span></div>
   </div>
   <div class="prog"><i id="pb"></i></div>
-  <div id="stage"><div id="book"></div></div>
+  <div id="stage"></div>
   <div class="rnav">
-    <button id="prev">ก่อนหน้า</button>
-    <label>ไปหน้า <input id="pnum" type="number" min="1"> <span id="plab"></span></label>
-    <button id="next">ถัดไป</button>
+    <button id="prev">Previous</button>
+    <label>Go to page <input id="pnum" type="number" min="1"></label>
+    <span id="plab"></span>
+    <button id="next">Next</button>
   </div>
 </section>
 <script src="app.js"></script>
