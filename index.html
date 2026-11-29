@@ -1,84 +1,41 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BioPedia</title>
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f8f5;
-            margin: 0;
-            color: #26382c;
-        }
-
-        header {
-            background: #174d38;
-            color: white;
-            padding: 25px;
-            text-align: center;
-        }
-
-        nav {
-            background: #246b4b;
-            padding: 15px;
-            text-align: center;
-        }
-
-        nav a {
-            color: white;
-            margin: 12px;
-            text-decoration: none;
-        }
-
-        main {
-            max-width: 900px;
-            margin: 40px auto;
-            padding: 20px;
-        }
-
-        .card {
-            background: white;
-            padding: 20px;
-            margin: 15px 0;
-            border-radius: 12px;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archive</title>
+<link rel="icon" href="assets/logo.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@500;700&family=Sarabun:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 </head>
-
 <body>
-
-<header>
-    <h1>BioPedia</h1>
-    <p>Explore the Science of Life</p>
+<header class="site">
+  <div class="wrap head">
+    <a href="#" class="brand"><img id="logo" alt="ตราองค์กร"><div><strong id="orgName"></strong><span id="orgSub"></span></div></a>
+    <span class="tag" id="orgTag"></span>
+  </div>
 </header>
-
-<nav>
-    <a href="#">Home</a>
-    <a href="#">Encyclopedia</a>
-    <a href="#">About</a>
-</nav>
-
-<main>
-    <h2>Welcome to BioPedia</h2>
-    <p>Your encyclopedia of biological knowledge.</p>
-
-    <div class="card">
-        <h3>Cell Biology</h3>
-        <p>Explore the structure and function of cells.</p>
-    </div>
-
-    <div class="card">
-        <h3>Genetics</h3>
-        <p>Discover DNA, genes and heredity.</p>
-    </div>
-
-    <div class="card">
-        <h3>Evolution</h3>
-        <p>Understand the diversity of life.</p>
-    </div>
+<main id="home" class="wrap">
+  <section class="intro"><h1 id="heading"></h1><p id="intro"></p></section>
+  <div id="catalog" class="grid"></div>
 </main>
+<footer class="foot"><div class="wrap" id="footer"></div></footer>
 
+<section id="reader" hidden>
+  <div class="rbar">
+    <button id="back" aria-label="กลับสู่ทะเบียน">‹ ทะเบียน</button>
+    <div class="rt"><b id="rTitle"></b><span id="rCode"></span></div>
+    <button id="zoom" aria-label="ขยาย/ย่อหน้า">ขยาย</button>
+  </div>
+  <div class="prog"><i id="pb"></i></div>
+  <div id="stage"></div>
+  <div class="rnav">
+    <button id="prev">ก่อนหน้า</button>
+    <label>หน้า <input id="pnum" type="number" min="1"> / <span id="ptot"></span></label>
+    <button id="next">ถัดไป</button>
+  </div>
+</section>
+<script src="app.js"></script>
 </body>
 </html>
