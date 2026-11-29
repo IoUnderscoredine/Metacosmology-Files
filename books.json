@@ -19,5 +19,15 @@
       "file": "books/sample.pdf",
       "cover": ""
     }
+    {
+      "id": "test",
+      "title": "เซลล์test",
+      "code": "XBR-00tesr",
+      "year": "ฉบับสำรวจ test",
+      "level": "ลับ",
+      "summary": "โครงสร้างtest",
+      "file": "books/proposal samsung(ESP).pdf",
+      "cover": ""
+    }
   ]
 }
